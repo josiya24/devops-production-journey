@@ -1,0 +1,2 @@
+
+*/5 * * * * root /home/josiya/devops-production-journey/stage-03-bash-automation/health-check.sh

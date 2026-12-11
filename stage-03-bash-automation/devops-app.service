@@ -1,0 +1,16 @@
+[Unit]
+Description=DevOps Production Journey Target Python Application
+After=network.target
+
+[Service]
+Type=simple
+User=josiya
+WorkingDirectory=/home/josiya/devops-production-journey/app
+ExecStart=/usr/bin/python3 /home/josiya/devops-production-journey/app/app.py
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/devops-app.log
+StandardError=append:/var/log/devops-app-error.log
+
+[Install]
+WantedBy=multi-user.target
