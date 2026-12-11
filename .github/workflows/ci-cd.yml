@@ -1,0 +1,35 @@
+name: DevOps Production Journey CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Lint Python application syntax
+        run: python3 -m py_compile app/app.py
+
+      - name: Validate Bash script syntax
+        run: |
+          bash -n stage-01-linux-security/firewall-setup.sh
+          bash -n stage-03-bash-automation/health-check.sh
+
+      - name: Build and start Docker Compose stack
+        run: docker compose -f stage-04-docker-containers/docker-compose.yml up -d --build
+
+      - name: Wait for services and run integration health check
+        run: |
+          sleep 3
+          curl -f http://localhost:8080/health | grep '"status": "healthy"'
+
+      - name: Tear down test containers
+        if: always()
+        run: docker compose -f stage-04-docker-containers/docker-compose.yml down
