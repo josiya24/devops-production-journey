@@ -13,4 +13,4 @@ Client (Port 80/443) -> UFW Firewall -> Nginx Reverse Proxy -> Target Python App
 - [x] **Stage 03: Bash - [ ] **Stage 03: Bash & Systemd Automation** Systemd Automation** — Background daemon management and automated health-check self-healing.
 - [x] **Stage 04: Docker - [ ] **Stage 04: Docker & Docker Compose** Docker Compose** — Multi-container isolation for the app and Nginx proxy.
 - [x] **Stage 05: CI/CD Pipeline** — Automated linting, container builds, and testing via GitHub Actions.
-- [ ] **Stage 06: Terraform IaC** — Declarative infrastructure provisioning.
+- [x] **Stage 06: Terraform IaC** — Declarative infrastructure provisioning.
