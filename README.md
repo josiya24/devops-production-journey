@@ -7,7 +7,7 @@ Client (Port 80/443) -> UFW Firewall -> Nginx Reverse Proxy -> Target Python App
 
 ## Stage Tracker
 - [x] **Stage 01: Linux Security & Baseline App** — Localhost-bound Python HTTP service and default-deny UFW firewall configuration.
-- [ ] **Stage 02: Nginx Reverse Proxy** — Traffic routing, header forwarding, and custom access/error logging.
+- [x] **Stage 02: Nginx Reverse Proxy** — Traffic routing, header forwarding, and custom access/error logging.
 - [ ] **Stage 03: Bash & Systemd Automation** — Background daemon management and automated health-check self-healing.
 - [ ] **Stage 04: Docker & Docker Compose** — Multi-container isolation for the app and Nginx proxy.
 - [ ] **Stage 05: CI/CD Pipeline** — Automated linting, container builds, and testing via GitHub Actions.
